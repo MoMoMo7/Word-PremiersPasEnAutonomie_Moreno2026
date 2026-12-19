@@ -1,0 +1,21 @@
+/* OpenDyslexic by Abbie Gonzalez, SIL OFL 1.1. See /OpenDyslexic-LICENSE.txt. */
+@font-face{font-family:OpenDyslexic;src:url('/opendyslexic-latin-400.woff2') format('woff2');font-weight:100 500;font-display:swap}
+@font-face{font-family:OpenDyslexic;src:url('/opendyslexic-latin-700.woff2') format('woff2');font-weight:600 900;font-display:swap}
+body{font-family:"Times New Roman",Times,serif;font-size:1.12rem}
+button,input,textarea,select{font-family:inherit}
+html[data-reading="dyslexic"] body{font-family:OpenDyslexic,Verdana,sans-serif;line-height:1.65;letter-spacing:.015em}
+html[data-reading="dyslexic"] button,html[data-reading="dyslexic"] input,html[data-reading="dyslexic"] select{letter-spacing:.01em}
+.top .bar .reading-toggle{display:inline-flex;justify-content:flex-start;align-items:center;gap:.65rem;flex:none;width:auto;min-height:3.1rem;border-radius:.7rem;background:#19354a;border:1px solid #89b7ad;color:#fff;font-size:1rem;font-weight:650;line-height:1.25;padding:.32rem .6rem .32rem .36rem;cursor:pointer;box-shadow:none;text-align:left;max-width:100%}
+.top .bar .reading-symbol{display:grid;place-items:center;flex:none;width:2.7rem;height:2.7rem;border-radius:50%;background:#08765f;border:2px solid #bce3d7;color:white;font-size:1.12rem;font-weight:700;line-height:1;font-family:OpenDyslexic,Verdana,sans-serif}
+.top .bar .reading-copy{display:grid;gap:.12rem;min-width:0}
+.top .bar .reading-name{color:white;font-size:1rem;font-weight:800;line-height:1.25}
+.top .bar .reading-state{color:#c8e6de;font-size:.875rem;line-height:1.35}
+.top .bar .reading-toggle:hover{background:#21465e;border-color:#bce3d7}
+.top .bar .reading-toggle[aria-pressed="true"]{background:#104c40;border-color:#c2ead9}
+.top .bar .reading-toggle[aria-pressed="true"] .reading-symbol{outline:2px solid #e5f7ed;outline-offset:2px;background:#0b7459}
+.top .bar .reading-toggle:focus-visible{outline:3px solid #ffe7a0;outline-offset:3px}
+/* Keep the authentic Word examples in their intended fonts, regardless of the reading preference. */
+.sheet,.expected-sheet,.starter-grid{font-family:Arial,sans-serif;letter-spacing:normal}
+.example-sheet .example-georgia,.expected-sheet .example-georgia,.activity .sheet .made-bold.atelier-georgia{font-family:Georgia,"Times New Roman",serif}
+.file-name-code,.acces-code,.acces-wrap textarea{letter-spacing:normal;font-family:ui-monospace,Consolas,monospace}
+@media(max-width:38rem){.top .bar{gap:.5rem;flex-wrap:wrap}.top .bar .brand{flex:1 1 11rem}.top .bar .reading-toggle{margin-left:auto;max-width:100%;flex-shrink:1}.top .bar .reading-name{font-size:.98rem}.top .bar .reading-state{font-size:.85rem}}

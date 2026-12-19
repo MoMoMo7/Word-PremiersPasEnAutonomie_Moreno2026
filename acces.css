@@ -1,0 +1,128 @@
+.acces-wrap{max-width:58rem;padding-block:clamp(1.4rem,5vw,3rem)}
+.acces-wrap>h1{font-size:clamp(2rem,5vw,3rem);line-height:1.08;margin:0 0 .8rem}
+.acces-wrap .lead{font-size:1.12rem;color:#334b60;max-width:58ch}
+.acces-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr));gap:1rem}
+.acces-card{border:1px solid var(--border);box-shadow:var(--shadow-panel);border-radius:1rem;background:#fff;padding:clamp(1rem,3vw,1.45rem);margin-block:1rem;min-width:0}
+.acces-card h2{font-size:1.35rem;margin:0 0 .5rem}
+.acces-card p,.acces-card form{margin:.65rem 0}
+.acces-form{max-width:34rem}
+.acces-form form,.acces-created{display:grid;gap:.35rem;justify-items:start}
+.acces-wrap label{font-weight:730}
+.acces-wrap input,.acces-wrap textarea{max-width:100%;width:min(24rem,100%);padding:.65rem;border:1px solid #7892a6;border-radius:.55rem;font:inherit;color:#172e41}
+.acces-wrap .acces-code,.acces-wrap textarea{font-family:ui-monospace,Consolas,monospace;font-weight:700}
+.acces-wrap input[type=number]{width:6.5rem}
+.acces-wrap input:focus-visible,.acces-wrap textarea:focus-visible{outline:3px solid #1969c0;outline-offset:2px}
+.acces-wrap form button{margin-top:.45rem}
+.acces-wrap a.solid,.acces-wrap a.soft,.access-course-nav a.soft,.top a.soft,.acces-wrap button.danger{display:inline-flex;align-items:center;min-height:2.6rem;border-radius:.6rem;padding:.55rem .8rem;text-decoration:none;font-weight:710}
+.acces-wrap button.danger{background:#a22635;color:white;border:0;cursor:pointer}
+.acces-enseignant{margin-top:1rem}
+.access-course-nav,.acces-actions,.top .bar nav{display:flex;gap:.55rem;flex-wrap:wrap;align-items:center}
+.access-course-nav{margin-block:.65rem}
+.acces-error{border-inline-start:.25rem solid #ad283c;background:#fff3f5;color:#78202e;padding:.65rem .85rem;border-radius:.45rem}
+.acces-created{border-color:#467d69;background:#f0faf6}
+.acces-stats{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1rem}
+.acces-stats div{border:1px solid #658097;border-radius:.75rem;background:#eaf4f7;padding:.75rem 1rem;min-width:9rem}
+.acces-stats dd{margin:0;font-weight:800;font-size:1.55rem}
+.acces-table{overflow:auto}
+.acces-table table{width:100%;border-collapse:collapse;text-align:left}
+.acces-table :is(th,td){padding:.45rem .55rem;border-bottom:1px solid #dce5ec}
+
+/* Public welcome header, separate from the signed-in Word catalogue. */
+.top-welcome{background:#19354a;border-bottom:0}
+.top-welcome .bar{min-height:4.25rem;padding-block:.65rem}
+.top-welcome .brand{display:block;min-width:0;color:#fff8eb;font-size:clamp(1.15rem,2.45vw,1.75rem);font-weight:650;line-height:1.25;letter-spacing:-.01em;overflow-wrap:anywhere;text-decoration:none}
+.top-welcome .brand:focus-visible{outline:3px solid #9ce9d8;outline-offset:5px}
+.top-welcome nav:empty{display:none}
+@media(max-width:35rem){.top-welcome .bar{min-height:3.75rem}}
+.top-welcome,.top-account{background:#19354a;border:0}
+.top-welcome .bar,.top-account .bar{min-height:4.25rem;padding-block:.65rem}
+.top-welcome .brand,.top-account .brand{display:block;color:#fff8eb;font-size:clamp(1.15rem,2.45vw,1.75rem);font-weight:650;line-height:1.25;letter-spacing:-.01em;text-decoration:none;overflow-wrap:anywhere}
+.top-account .brand:focus-visible{outline:3px solid #9ce9d8;outline-offset:4px}
+@media(max-width:35rem){.top-welcome .bar,.top-account .bar{min-height:3.75rem}}
+.acces-wrap a.soft,.access-course-nav a.soft,.top a.soft{color:#19354a;background:#fff;border-color:#98aebf}
+.acces-wrap a.soft:hover,.access-course-nav a.soft:hover,.top a.soft:hover{color:#0f3972;background:#edf5fc}
+.access-copy-controls{display:flex;flex-direction:column;gap:.35rem;align-items:flex-start}
+.access-copy-controls button{min-height:2.75rem;background:#fff;color:#19354a}
+.access-copy-status{font-size:.95rem;color:#005247;margin:0!important}
+.access-copy-status:empty{display:none}
+.acces-created .acces-code,.acces-form .acces-code{width:min(100%,28rem);font-size:clamp(1rem,3.7vw,1.2rem);letter-spacing:0;line-height:1.5;color:#19354a;background:white}
+.access-row-actions{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap}
+.access-row-actions a.soft{min-height:2.4rem;padding:.35rem .6rem}
+
+/* Make class selection and pupil lookup easy in the teacher area. */
+.acces-wrap.acces-wide{max-width:84rem}
+.teacher-filters{display:grid;grid-template-columns:minmax(9rem,1fr) minmax(12rem,1.3fr) auto;gap:.8rem;align-items:end;padding:.9rem;border:1px solid #adc0ce;border-radius:.7rem;background:#f3f8fc;margin:0 0 .65rem!important}
+.teacher-filters>div{display:grid;gap:.3rem;min-width:0}
+.teacher-filters select,.teacher-filters input{font:inherit;width:100%;max-width:none;min-height:2.65rem;border:1px solid #7892a6;border-radius:.55rem;padding:.5rem .65rem;background:#fff;color:#19354a}
+.teacher-filters select:focus-visible{outline:3px solid #1969c0;outline-offset:2px}
+.teacher-filters .teacher-filter-actions{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap}
+.teacher-filter-actions button{margin:0!important;min-height:2.65rem}
+.filter-count{font-weight:750;color:#19354a;margin:.6rem 0}
+.access-row-actions a.solid{background:#1454a3;color:#fff;min-height:2.4rem;padding:.35rem .6rem}
+.progress-teacher-table th,.progress-teacher-table td{padding:.65rem .55rem;min-width:7.4rem}
+.progress-teacher-table th[scope=row]{font-weight:800;color:#19354a}
+.teacher-meter{display:block;width:100%;height:.62rem;margin:.35rem 0 .55rem;border:0;border-radius:99px;accent-color:#08765f;overflow:hidden}
+.teacher-meter::-webkit-progress-bar{background:#e0e8ed;border-radius:99px}
+.teacher-meter::-webkit-progress-value{background:#08765f;border-radius:99px}
+.teacher-meter::-moz-progress-bar{background:#08765f;border-radius:99px}
+.acces-registration-class{padding:.8rem 1rem;background:#e9f7ef;border:1px solid #a2c8b7;border-radius:.6rem;color:#005247}
+@media(max-width:55rem){.teacher-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.teacher-filters .teacher-filter-actions{grid-column:1/-1}}
+@media(max-width:30rem){.teacher-filters{grid-template-columns:1fr}.teacher-filters .teacher-filter-actions{grid-column:auto}}
+
+
+/* A single, easily identifiable teacher entrance, without changing the masthead. */
+.top .teacher-entry,.access-course-nav .teacher-entry{display:inline-flex;align-items:center;justify-content:center;min-height:2.85rem;padding:.65rem 1.05rem;background:#fff8eb;color:#19354a;border:2px solid #c4d8e7;border-radius:.65rem;font-weight:800;font-size:1.12rem;line-height:1.25;text-decoration:none;white-space:normal;text-align:center;box-shadow:0 2px 5px #132e4120}
+.top .teacher-entry:visited,.access-course-nav .teacher-entry:visited{color:#19354a;text-decoration:none}
+.top .teacher-entry:hover,.access-course-nav .teacher-entry:hover{background:#e7f0fa;color:#123e7a;border-color:#8cb7df;text-decoration:none}
+.top .teacher-entry:focus-visible,.access-course-nav .teacher-entry:focus-visible{outline:3px solid #9ce9d8;outline-offset:3px}
+.access-course-nav .teacher-entry{background:#19354a;color:white;border-color:#19354a}
+.access-course-nav .teacher-entry:visited{color:white}
+.access-course-nav .teacher-entry:hover{color:#123e7a;background:#e7f0fa}
+@media(max-width:38rem){.top-welcome .bar nav{flex:0 1 auto}.top .teacher-entry{padding:.58rem .75rem;font-size:1.02rem;min-height:2.75rem}}
+
+/* Consistent action colours across the welcome page, catalogue and teacher area. */
+:is(.top,.access-course-nav,.acces-wrap) :is(.teacher-entry,.open-word,.logout-action){
+ display:inline-flex;align-items:center;justify-content:center;min-height:2.85rem;
+ padding:.62rem .9rem;border-radius:.65rem;border:2px solid transparent;
+ font-weight:750;font-size:1rem;line-height:1.25;text-align:center;
+ text-decoration:none;white-space:normal;cursor:pointer
+}
+:is(.top,.access-course-nav,.acces-wrap) :is(.teacher-entry,.open-word),
+:is(.top,.access-course-nav,.acces-wrap) :is(.teacher-entry,.open-word):visited{
+ background:#176b3a;border-color:#176b3a;color:#fff;text-decoration:none
+}
+.top .teacher-entry{font-size:1.12rem;font-weight:800;border-color:#8ac3a2}
+:is(.top,.access-course-nav,.acces-wrap) :is(.teacher-entry,.open-word):hover{
+ background:#11562e;border-color:#11562e;color:#fff;text-decoration:none
+}
+:is(.top,.access-course-nav,.acces-wrap) .logout-action,
+:is(.top,.access-course-nav,.acces-wrap) .logout-action:visited{
+ background:#a32635;border-color:#a32635;color:#fff;text-decoration:none
+}
+:is(.top,.access-course-nav,.acces-wrap) .logout-action:hover{
+ background:#80202b;border-color:#80202b;color:#fff;text-decoration:none
+}
+:is(.top,.access-course-nav,.acces-wrap) :is(.teacher-entry,.open-word,.logout-action):focus-visible{
+ outline:3px solid #215ace;outline-offset:3px
+}
+.top :is(.teacher-entry,.open-word,.logout-action):focus-visible{outline-color:#fff8eb}
+@media(max-width:38rem){.top .teacher-entry{font-size:1.02rem;padding:.58rem .75rem}}
+
+/* Teacher registrations and the owner-only approval queue. */
+.owner-login{background:#f7fafb;border-color:#b9cdd7;box-shadow:none}
+.teacher-context{background:#e8f3ec;color:#174b30;border:1px solid #b6d1bf;border-radius:.6rem;padding:.65rem .85rem;font-size:1rem;overflow-wrap:anywhere}
+.colleague-table{min-width:46rem}
+.colleague-table th,.colleague-table td{vertical-align:top;padding:.75rem .65rem;overflow-wrap:anywhere}
+.colleague-table th:nth-child(1){min-width:13rem}
+.colleague-table th:nth-child(2){min-width:12rem}
+.colleague-table th:nth-child(3){min-width:7.5rem}
+.colleague-table td:nth-child(4){min-width:12rem}
+.colleague-state{display:inline-block;border-radius:1rem;padding:.22rem .65rem;font-size:.9rem;font-weight:750;white-space:nowrap}
+.colleague-pending{background:#fff0cc;color:#744700}
+.colleague-approved{background:#dff3e5;color:#14582e}
+.colleague-refused,.colleague-suspended{background:#fbe5e9;color:#84202c}
+.colleague-actions{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.colleague-actions form{margin:0!important}
+.colleague-actions form button{margin:0!important;font-size:.94rem}
+.acces-wrap .colleague-message{width:min(100%,40rem);font:inherit;font-size:1rem;line-height:1.45;resize:vertical;overflow-wrap:anywhere}
+.acces-created:has(.colleague-message){max-width:45rem}

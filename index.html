@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Éducation numérique_Moreno 2026 · Atelier Word</title>
+<meta name="description" content="Des documents utiles à créer dans Word, avec trois façons de travailler.">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="parcours.css">
+<script src="noms-fichiers-data.js" defer></script>
+<link rel="stylesheet" href="autonomie.css"><script src="autonomie.js" defer></script><script src="parcours-eleve.js" defer></script><script src="parcours-data.js" defer></script><script src="parcours.js" defer></script><script src="animation-word.js" defer></script>
+<script src="noms-fichiers.js" defer></script>
+<link rel="stylesheet" href="progression.css"><script src="progression.js" defer></script>
+<link rel="stylesheet" href="memo.css"><script src="memo-data.js" defer></script><script src="memo-links.js" defer></script>
+</head>
+<body data-view="home">
+<header class="top top-atelier"><div class="wrap bar"><a class="brand" href="index.html">Éducation numérique_<wbr>Moreno 2026</a><span class="status">ATELIER WORD</span></div></header>
+<main class="wrap">
+<section class="intro journey journey-word">
+<div class="journey-copy">
+<p class="eyebrow">BUREAUTIQUE · WORD</p>
+<h1>Créer des documents utiles</h1>
+<p>Une fiche, une recette, un horaire, une lettre. Tu écris et tu mets en forme dans Word. Ici, tu choisis ton activité et l’aide dont tu as besoin.</p>
+<div class="actions"><a class="solid nav-button" id="courseStart" href="atelier.html">Commencer</a></div>
+<p id="courseResume" class="course-resume"></p>
+</div>
+<div class="word-feature" id="wordFeature">
+ <div class="word-scene" aria-hidden="true">
+  <div class="word-spin">
+   <svg class="word-face word-front" viewBox="0 0 176 192" width="176" height="192" focusable="false">
+    <path d="M33 7h78l34 34v128a16 16 0 0 1-16 16H33a16 16 0 0 1-16-16V23A16 16 0 0 1 33 7Z" fill="#fffdf7" stroke="#183652" stroke-width="5"/>
+    <path d="M111 9v25a8 8 0 0 0 8 8h23" fill="#d2e7ee" stroke="#183652" stroke-width="4" stroke-linecap="round"/>
+    <path d="M44 68h43m-43 16h64m-64 16h54m-54 16h37" fill="none" stroke="#86a8bd" stroke-width="4" stroke-linecap="round"/>
+    <rect x="82" y="105" width="88" height="66" rx="14" fill="#245a96" stroke="#183652" stroke-width="4"/>
+    <path d="m99 123 10 30 16-29 16 29 11-30" fill="none" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+   </svg>
+   <svg class="word-face word-back" viewBox="0 0 176 192" width="176" height="192" focusable="false">
+    <path d="M33 7h78l34 34v128a16 16 0 0 1-16 16H33a16 16 0 0 1-16-16V23A16 16 0 0 1 33 7Z" fill="#d9eee9" stroke="#183652" stroke-width="5"/>
+    <path d="M111 9v25a8 8 0 0 0 8 8h23M43 73h75M43 94h75M43 115h59M43 136h62" fill="none" stroke="#3d7183" stroke-width="4" stroke-linecap="round"/>
+   </svg>
+  </div>
+ </div>
+ <p class="word-feature-label">Microsoft Word</p>
+ <button id="toggleWordMotion" class="soft word-motion" type="button" hidden>Mettre l’animation en pause</button>
+</div>
+</section>
+<details class="catalogue-toggle" id="catalogueToggle"><summary><span class="word-catalogue-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><span>Mon parcours Word</span><span class="word-catalogue-indicator" aria-hidden="true"></span></summary>
+<section class="course-nav" aria-label="Les étapes du parcours">
+<nav><a href="#accueil">Écrire et mettre en forme</a><a href="#pages">Organiser la page</a><a href="#dossiers">Structurer un dossier</a><a href="#pro">Créer un document professionnel</a></nav>
+</section>
+<div id="catalog"></div>
+</details>
+<details class="home-door home-tools" id="homeTools">
+<summary><span class="home-door-icon" aria-hidden="true">?</span><span>Mes outils pour apprendre</span></summary>
+<div class="home-door-body">
+<div class="home-tool-grid">
+<a href="premiers-pas.html" class="home-tool"><strong>Mes premiers pas</strong><span>Ouvrir Word, écrire, sélectionner, enregistrer.</span></a>
+<a href="lexique.html" class="home-tool"><strong>Les mots de Word</strong><span>Comprendre, écouter, traduire.</span></a>
+<a href="memo.html" class="home-tool"><strong>Les infographies</strong><span>Revoir les gestes pas à pas.</span></a>
+<a href="remettre.html" class="home-tool"><strong>Remettre mon travail</strong><span>Outlook, OneDrive, PDF.</span></a>
+</div>
+<section class="naming-home" aria-label="Nom du fichier"><div id="fileNaming"></div></section>
+</div></details>
+<details class="home-door home-progress" id="homeProgress">
+<summary><span class="home-door-icon" aria-hidden="true">▥</span><span>Ma progression</span></summary>
+<section id="courseProgress" class="progress-dashboard"><h2>Ma progression</h2><p>Chargement de ta progression…</p></section>
+</details>
+
+<noscript><p>Active JavaScript pour voir le parcours complet. Tu peux ouvrir <a href="atelier.html">la fiche d’atelier</a> ou <a href="recette.html">la recette</a>.</p></noscript>
+
+</main>
+<footer class="wrap footer"><span>Éducation numérique_Moreno 2026 · Atelier Word</span></footer>
+</body></html>
