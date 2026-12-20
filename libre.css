@@ -1,0 +1,9 @@
+/* Distinct private-local mode, preserving the main course palette. */
+.libre-notice{border:1px solid #a5beb9;border-radius:.7rem;background:#f4f9f6;padding:.75rem 1rem;margin:1rem 0;color:#19354a;line-height:1.45;}
+.libre-notice p{margin:.2rem 0}
+.libre-notice a{font-weight:700}
+.libre-reset{margin:.8rem 0 0;padding:.85rem 0 0;border-top:1px solid #a2b2bd;display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;}
+.libre-reset p{flex:1 1 16rem;margin:0;color:#486477;}
+.libre-reset button{border:1px solid #a32635;color:#8f2731;background:#fff;border-radius:.6rem;padding:.6rem .75rem;font-weight:bold;}
+.libre-reset button:hover{background:#fff1f1;}
+.libre-corrections{font-size:.95rem;align-self:start;}

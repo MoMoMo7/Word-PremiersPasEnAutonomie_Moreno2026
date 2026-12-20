@@ -6,7 +6,7 @@
  async function load(){
   if(loading)return;loading=true;
   try{
-   const response=await fetch('/api/progression',{credentials:'same-origin',cache:'no-store'});
+   const response=await wordLocal.request('/api/progression',{credentials:'same-origin',cache:'no-store'});
    if(!response.ok)throw Error('progress unavailable');
    const state=await response.json();
    if(typeof autonomie!=='undefined')autonomie.restore(state);
@@ -38,10 +38,15 @@
     const memo=add(actions,'a','Fiche de synthèse','memo-launch');memo.href='memo.html?fiche=bilan-'+encodeURIComponent(g.id);
     if(g.unlocked){
      const test=add(actions,'a',g.score===null?'Passer le test final':'Refaire le test','solid');test.href='test.html?group='+encodeURIComponent(g.id);
+     if(g.score!==null){const corrections=add(actions,'a','Voir mes dernières corrections','soft libre-corrections');corrections.href='test.html?group='+encodeURIComponent(g.id)+'&corrections=1';}
     }else{
      const locked=add(actions,'span','Test verrouillé','progress-locked');locked.setAttribute('aria-disabled','true');
     }
    }
+   const reset=add(host,'div','','libre-reset');
+   add(reset,'p','Les résultats sont gardés seulement sur cet appareil. Sur un ordinateur partagé, efface-les quand tu as terminé.');
+   const clear=add(reset,'button','Effacer ma progression');clear.type='button';
+   clear.addEventListener('click',()=>{if(!window.confirm('Effacer définitivement toutes les étapes, activités et notes de ce parcours libre sur ce navigateur ?'))return;try{wordLocal.reset();location.hash='homeProgress';location.reload();}catch{add(reset,'p','Impossible d’effacer les données locales.');}});
    const done=new Set(state.completed);
    for(const a of document.querySelectorAll('.lesson-link[data-activity]')){
     if(done.has(a.dataset.activity)&&!a.querySelector('.lesson-done'))add(a,'span','✓ Terminée','lesson-done');
@@ -50,7 +55,7 @@
    if(typeof homePreparation!=='undefined')homePreparation.error(load);
    host.replaceChildren();
    add(host,'h2','Ma progression');
-   add(host,'p','Impossible de récupérer ta progression. Vérifie ta connexion.','muted');
+   add(host,'p','Impossible de récupérer ta progression. Vérifie que le stockage local est autorisé dans ton navigateur.','muted');
    const retry=add(host,'button','Réessayer','soft');retry.type='button';retry.addEventListener('click',load);
   }finally{loading=false;}
  }

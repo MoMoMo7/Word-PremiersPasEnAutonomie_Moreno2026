@@ -35,11 +35,11 @@ const autonomie=(()=>{
  let checkpoint=null,lastSent='',pending=Promise.resolve(),helpStatus=null;
  function send(path,c,help){
   const body=new URLSearchParams({activity:c.id,mode:c.mode,step:String(c.step),sub:String(c.sub),...(help===undefined?{}:{help:help?'1':'0'})});
-  return fetch(path,{method:'POST',body,credentials:'same-origin',keepalive:true}).then(async r=>{if(!r.ok)throw Error('Connexion indisponible');return r.json();});
+  return wordLocal.request(path,{method:'POST',body,credentials:'same-origin',keepalive:true}).then(async r=>{if(!r.ok)throw Error('Connexion indisponible');return r.json();});
  }
  function save(id,mode,step,sub=0){
   checkpoint={id,mode,step,sub};const k=[id,mode,step,sub].join('|');if(k===lastSent)return;lastSent=k;
-  const c=checkpoint;pending=pending.catch(()=>{}).then(()=>send('/api/progression/etape',c)).then(()=>{if(helpStatus&&checkpoint===c)helpStatus.textContent='';}).catch(()=>{if(lastSent===k)lastSent='';if(helpStatus&&checkpoint===c)helpStatus.textContent='Étape gardée sur cet onglet. Connexion nécessaire pour la retrouver ailleurs.';});
+  const c=checkpoint;pending=pending.catch(()=>{}).then(()=>send('/api/progression/etape',c)).then(()=>{if(helpStatus&&checkpoint===c)helpStatus.textContent='';}).catch(()=>{if(lastSent===k)lastSent='';if(helpStatus&&checkpoint===c)helpStatus.textContent='Étape non enregistrée. Vérifie que le navigateur autorise le stockage local.';});
  }
  function step({actions,prompt,mode,hint,listen,slow,status,indice}) {
   const lines=prompt.querySelectorAll('.instruction, li');const text=(lines.length?Array.from(lines,e=>e.textContent).join(' '):prompt.textContent).trim();if(!text)return;
@@ -65,8 +65,8 @@ const autonomie=(()=>{
    function draw(){figure.textContent=demo[2][i];figure.dataset.stage=String(i);note.textContent=(i+1)+' / '+demo[2].length+' · '+demo[3][i];next.textContent=i===demo[2].length-1?'Revoir le geste':'Voir le geste suivant';}draw();
   });
   gesture.insertBefore(showDemo,example);
-  const ask=el(teacher,'div','','auto-help-request');let requested=false;const state=el(ask,'p','Ton enseignant verra ton activité et ton étape.','muted');state.setAttribute('role','status');
-  const request=btn(ask,'Prévenir mon enseignant',async()=>{if(!checkpoint)return;request.disabled=true;try{await pending;const r=await send('/api/progression/aide',checkpoint,!requested);if(r.preview){state.textContent='Aperçu enseignant : aucune demande envoyée.';return;}requested=!requested;state.textContent=requested?'Demande enregistrée. Tu peux continuer à travailler.':'Demande annulée.';request.textContent=requested?'Annuler ma demande':'Prévenir mon enseignant';}catch{state.textContent='Impossible d’envoyer la demande. Réessaie.';}finally{request.disabled=false;}});
+  const ask=el(teacher,'div','','auto-help-request');
+  el(ask,'p','Relis la consigne, regarde le résultat attendu ou utilise le dictionnaire. Si tu es en classe, demande de l’aide à ton enseignant. Aucune demande n’est envoyée depuis le parcours libre.');
   helpStatus=el(actions,'p','','auto-save-status');helpStatus.setAttribute('role','status');
   mobileHelp(actions);
  }
@@ -81,20 +81,20 @@ const autonomie=(()=>{
   if(gesture?.contains(existingHint))document.querySelector('.activity .task')?.append(existingHint);
   if(gesture){gesture.replaceChildren();el(gesture,'p','Pour revoir un geste, reviens aux consignes ou consulte un mémo.');}
   const lang=document.getElementById('aidLanguage');if(lang){lang.replaceChildren();el(lang,'p','Retrouve la consigne complète et sa traduction en bas de la page.');}
-  const teacher=document.getElementById('aidTeacher');if(teacher){teacher.replaceChildren();el(teacher,'p','Si ton document n’est pas terminé, reviens aux consignes pour demander de l’aide à cette étape.');}
+  const teacher=document.getElementById('aidTeacher');if(teacher){teacher.replaceChildren();el(teacher,'p','Si ton document n’est pas terminé, reviens aux consignes et aux aides visuelles.');}
   if(document.getElementById('lessonAidPanel'))mobileHelp(actions);
  }
  function restore(state){
   if(state.preview||!Array.isArray(state.completed)||typeof modules==='undefined')return;
-  if(!state.checkpoint){try{sessionStorage.removeItem('burenum-etape-word-v1');}catch{}const a=document.getElementById('courseStart'),info=document.getElementById('courseResume');if(a&&info){const next=modules.find(x=>!state.completed.includes(x.id));a.href=next?(next.href||'activite.html?id='+encodeURIComponent(next.id)):'#catalogueToggle';a.textContent=next?(state.completed.length?'Continuer':'Commencer'):'Revoir mes activités';info.textContent=next&&state.completed.length?next.title:'';}return;}
+  if(!state.checkpoint){try{sessionStorage.removeItem(wordLocal.checkpointKey);}catch{}const a=document.getElementById('courseStart'),info=document.getElementById('courseResume');if(a&&info){const next=modules.find(x=>!state.completed.includes(x.id));a.href=next?(next.href||'activite.html?id='+encodeURIComponent(next.id)):'#catalogueToggle';a.textContent=next?(state.completed.length?'Continuer':'Commencer'):'Revoir mes activités';info.textContent=next&&state.completed.length?next.title:'';}return;}
   const c=state.checkpoint;const m=modules.find(x=>x.id===c.id);if(!m)return;
   const a=document.getElementById('courseStart'),info=document.getElementById('courseResume');if(!a||!info)return;
   if(state.completed.includes(c.id)){
-   try{sessionStorage.removeItem('burenum-etape-word-v1');}catch{}
+   try{sessionStorage.removeItem(wordLocal.checkpointKey);}catch{}
    const next=modules.find(x=>!state.completed.includes(x.id));if(!next){a.href='#catalogueToggle';a.textContent='Revoir mes activités';info.textContent='Toutes les activités sont terminées.';return;}
    a.href=next.href||'activite.html?id='+encodeURIComponent(next.id);a.textContent='Continuer';info.textContent=next.title;return;
   }
-  try{sessionStorage.setItem('burenum-etape-word-v1',JSON.stringify(c));}catch{}
+  try{sessionStorage.setItem(wordLocal.checkpointKey,JSON.stringify(c));}catch{}
   const url=m.href||'activite.html?id='+encodeURIComponent(m.id);a.href=url+(url.includes('?')?'&':'?')+'reprendre=1';a.textContent='Reprendre mon travail';info.textContent=m.title+' · Étape '+(c.step+1)+(c.sub?' · Action '+(c.sub+1):'');
  }
  function setup(){

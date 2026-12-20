@@ -27,9 +27,11 @@ const homePreparation=(()=>{
   else if(p.ready)link(actions,'Ouvrir le parcours Word','#catalogueToggle','solid prep-main-action prep-continue');
   if(p.finalUnlocked)link(actions,p.final.score===null?'Passer le test final':'Refaire le test final · '+p.final.score+'/25','test.html?group=preparation-final','solid prep-test');
   else add(actions,'span','Test final disponible après les '+p.modules.length+' modules','prep-final-locked');
+  if(p.final.score!==null)link(actions,'Voir mes corrections du test final','test.html?group=preparation-final&corrections=1','soft libre-corrections');
   const diagnostic=add(host,'div','','prep-diagnostic');
   const info=add(diagnostic,'div');add(info,'strong','Je connais déjà Word');add(info,'p',p.diagnostic.score===null?'Passe le test de départ (5 questions).':'Meilleur résultat au test de départ : '+p.diagnostic.score+'/25.');
   link(diagnostic,p.diagnostic.score===null?'Passer le test de départ':'Refaire le test de départ','test.html?group=preparation-depart','soft');
+  if(p.diagnostic.score!==null)link(diagnostic,'Voir mes corrections','test.html?group=preparation-depart&corrections=1','soft libre-corrections');
   if(!state.preview&&(p.diagnostic.previousScore!=null||p.final.previousScore!=null)){
    add(host,'p','Anciens résultats conservés : '+(p.diagnostic.previousScore!=null?'départ '+p.diagnostic.previousScore+'/25. ':'')+(p.final.previousScore!=null?'final '+p.final.previousScore+'/25. ':'')+'De nouveaux gestes t’attendent dans les modules.','muted');
   }

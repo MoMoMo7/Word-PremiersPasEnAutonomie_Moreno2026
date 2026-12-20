@@ -21,7 +21,7 @@
  const items=[
   [home?'Ouvre ton document dans Word.':lesson.source?'Ouvre ton document dans Word.':lesson.reuse?'Ouvre le document de l’activité précédente.':'Crée ton document dans Word.',home?'Télécharge le fichier ou crée un document Word vide.':lesson.source?'Télécharge le fichier de départ ou crée ton propre document.':lesson.sameFile?'Continue dans ce même dossier.':lesson.reuse?'Conserve aussi ton fichier précédent.':'Travaille dans Word.'],
   [lesson.sameFile?'Clique sur « Enregistrer ».':'Clique sur « Enregistrer sous ».',lesson.sameFile?'Garde le même fichier et le même nom.':'Choisis le dossier dans lequel tu veux enregistrer ton travail.'],
-  ['Vérifie le nom du fichier.','Remplace PRENOM par ton prénom et N°COURS par ton n° de cours.']
+  ['Vérifie le nom du fichier.','Remplace PRENOM par ton prénom et N°COURS par ton n° de cours. Sans n° de cours, écris LIBRE.']
  ];
  items.forEach(([title,desc],i)=>{const row=node(steps,'li','','naming-step');const num=node(row,'span',String(i+1),'naming-step-number');num.setAttribute('aria-hidden','true');const copy=node(row,'div');node(copy,'strong',title);node(copy,'p',desc);});
  for(const [index,stem] of lesson.stems.entries()){

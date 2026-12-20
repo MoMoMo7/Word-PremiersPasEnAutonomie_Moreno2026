@@ -1,11 +1,11 @@
 'use strict';
 const parcoursEleve=(()=>{
- const key='burenum-etape-word-v1';
+ const key=wordLocal.checkpointKey;
  const modes=['guided','practice','solo'];
  function read(){
   try{const item=JSON.parse(sessionStorage.getItem(key));
-   return item&&typeof item.id==='string'&&modes.includes(item.mode)&&Number.isInteger(item.step)&&item.step>=0&&Number.isInteger(item.sub)&&item.sub>=0?item:null;
-  }catch{return null;}
+   return item&&typeof item.id==='string'&&modes.includes(item.mode)&&Number.isInteger(item.step)&&item.step>=0&&Number.isInteger(item.sub)&&item.sub>=0?item:wordLocal.checkpoint();
+  }catch{return wordLocal.checkpoint();}
  }
  function checkpoint(id,max){
   if(new URLSearchParams(location.search).get('reprendre')!=='1')return null;
@@ -14,6 +14,7 @@ const parcoursEleve=(()=>{
  function save(id,mode,step,sub=0){
   try{sessionStorage.setItem(key,JSON.stringify({id,mode,step,sub}));}catch{}
   if(typeof autonomie!=='undefined')autonomie.save(id,mode,step,sub);
+  else wordLocal.request('/api/progression/etape',{method:'POST',body:new URLSearchParams({activity:id,mode,step:String(step),sub:String(sub)})});
  }
  // The guide opens in a separate tab; pass only the activity and its local checkpoint.
  function submissionLink(a,id,guide='remettre.html'){
@@ -126,13 +127,13 @@ const parcoursEleve=(()=>{
   }
   confirm.addEventListener('click',()=>{
    // Server-backed completion. An unsuccessful save must not look successful.
-   if(typeof fetch!=='function'){complete();return;}
+   if(typeof wordLocal.request!=='function'){complete();return;}
    if(confirm.disabled)return;
    confirm.disabled=true;confirm.textContent='Enregistrement…';
    let info=actions.querySelector('.progress-save-status');
    if(!info){info=document.createElement('p');info.className='progress-save-status';info.setAttribute('role','status');actions.append(info);}
    info.textContent='';
-   fetch('/api/progression/terminer',{method:'POST',body:new URLSearchParams({activity:id}),credentials:'same-origin'}).then(async response=>{
+   wordLocal.request('/api/progression/terminer',{method:'POST',body:new URLSearchParams({activity:id}),credentials:'same-origin'}).then(async response=>{
     const result=await response.json();if(!response.ok)throw Error(result.error||'Impossible d’enregistrer.');
     info.remove();const group=modules.find(m=>m.id===id)?.group;complete(result.preview,result.groups?.find(g=>g.id===group&&g.unlocked));
    }).catch(error=>{info.textContent='La progression n’a pas été enregistrée. '+(error.message||'Réessaie.');confirm.disabled=false;confirm.textContent='Réessayer';});

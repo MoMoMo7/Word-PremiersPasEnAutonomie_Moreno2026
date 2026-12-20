@@ -25,7 +25,7 @@
  if(params.get('preparation')==='1')return;
  // When entered from the home page, return to the actual unfinished checkpoint
  // stored in the pupil's account. Without one, keep the normal home link.
- if(typeof fetch==='function')fetch('/api/progression',{credentials:'same-origin',cache:'no-store'}).then(r=>r.ok?r.json():null).then(state=>{
+ if(typeof wordLocal.request==='function')wordLocal.request('/api/progression',{credentials:'same-origin',cache:'no-store'}).then(r=>r.ok?r.json():null).then(state=>{
   if(!state||state.preview||!Array.isArray(state.completed))return;
   const c=state.checkpoint,m=activityFor(c?.id);
   if(m&&!state.completed.includes(m.id)&&valid(c,m))configure(m,c,false);

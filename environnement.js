@@ -106,7 +106,7 @@
  }
  function downloadSample(parent){
   const box=el(parent,'div','','env-filelab');
-  link(box,'Télécharger le fichier Word d’essai','Essai_gestion_fichiers.docx','solid');
+  link(box,'Télécharger le fichier Word d’essai','Essai_gestion_fichiers.docx','solid').download='Essai_PRENOM_N°COURS.docx';
   el(box,'p','Remplace PRENOM et N°COURS par ton prénom et ton n° de cours dans le nom : Essai_PRENOM_N°COURS.docx.','env-caption');
   el(box,'p','Ouvre Téléchargements dans l’Explorateur. Ouvre le fichier, vérifie son nom, puis ferme-le.','env-caption');
  }
@@ -212,30 +212,30 @@
  }
  function move(){
   if(si<environnementModules[mi].steps.length-1){si++;draw(true);}
-  else if(environnementModules[mi].id===envPreparationIds.at(-1)&&params.get('preparation')==='1'&&typeof location.assign==='function'){location.assign('/atelier-word#preparation');}
+  else if(environnementModules[mi].id===envPreparationIds.at(-1)&&params.get('preparation')==='1'&&typeof location.assign==='function'){location.assign('index.html#preparation');}
   else if(mi<environnementModules.length-1){mi++;si=0;draw(true);}
   else get('returnActivity').click();
  }
  async function advance(){
   if(saving||!ready)return;
   interacted=true;
-  if(!envPreparationIds.includes(environnementModules[mi].id)||typeof fetch!=='function'){move();return;}
+  if(!envPreparationIds.includes(environnementModules[mi].id)||typeof wordLocal.request!=='function'){move();return;}
   const id=environnementModules[mi].id,step=si;
   saving=true;nextButton.disabled=true;explain('Enregistrement de cette étape…');
   try{
-   const r=await fetch('/api/preparation/terminer',{method:'POST',credentials:'same-origin',body:new URLSearchParams({module:id,step:String(step)})});
+   const r=await wordLocal.request('/api/preparation/terminer',{method:'POST',credentials:'same-origin',body:new URLSearchParams({module:id,step:String(step)})});
    const data=await r.json();if(!r.ok)throw Error(data.error||'Impossible d’enregistrer.');
    prepState=data.preparation;preview=data.preview;
    saving=false;move();
   }catch(e){
-   saving=false;nextButton.disabled=false;explain('Impossible d’enregistrer cette étape. Vérifie ta connexion, puis réessaie.',false);
+   saving=false;nextButton.disabled=false;explain('Impossible d’enregistrer cette étape. Vérifie que le navigateur autorise le stockage local, puis réessaie.',false);
   }
  }
  function skip(){if(saving)return;interacted=true;move();}
  async function loadPreparation(){
-  if(typeof fetch!=='function')return;
+  if(typeof wordLocal.request!=='function')return;
   try{
-   const r=await fetch('/api/progression',{credentials:'same-origin',cache:'no-store'});if(!r.ok)return;
+   const r=await wordLocal.request('/api/progression',{credentials:'same-origin',cache:'no-store'});if(!r.ok)return;
    const d=await r.json();if(!d.preparation||saving)return;
    prepState=d.preparation;preview=d.preview;
    // Avoid interrupting a learner who started interacting during the request.

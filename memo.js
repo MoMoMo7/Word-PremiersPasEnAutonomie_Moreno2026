@@ -60,6 +60,6 @@
    back.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.button>0)return;e.preventDefault();try{window.close();}catch{}
     setTimeout(()=>{const mode=params.get('mode'),step=params.get('etape'),sub=params.get('sousEtape');if(['guided','practice','solo'].includes(mode)&&/^\d{1,3}$/.test(step??'')&&/^\d{1,3}$/.test(sub??''))parcoursEleve.save(activity.id,mode,Number(step),Number(sub));location.assign(dest);},150);
    });
-  }else if(id.startsWith('bilan-')){back.href='/atelier-word';back.textContent='Revenir à ma progression';}
+  }else if(id.startsWith('bilan-')){back.href='index.html#homeProgress';back.textContent='Revenir à ma progression';}
  }
 })();
