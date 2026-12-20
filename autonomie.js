@@ -20,7 +20,7 @@ const autonomie=(()=>{
   window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='fr-FR';u.rate=slow?.72:.88;const voices=window.speechSynthesis.getVoices();const f=voices.find(v=>/^fr[-_]FR/i.test(v.lang)&&/female|femme|hortense|denise|julie|amelie|amélie|audrey|virginie/i.test(v.name))||voices.find(v=>/^fr[-_]FR/i.test(v.lang));if(f)u.voice=f;window.speechSynthesis.speak(u);return true;
  }
  function wordCard(p,w){
-  p.replaceChildren();el(p,'span',w[2],'auto-word-symbol');el(p,'strong',w[0]);el(p,'p',w[1]);btn(p,'Écouter le mot',()=>{if(!speak(w[0]+'. '+w[1],true))el(p,'p','Lecture audio non disponible sur cet ordinateur.');});langUI(p,()=>w[0]+' : '+w[1]);
+  p.replaceChildren();el(p,'span',w[2],'auto-word-symbol');el(p,'strong',w[0]);el(p,'p',w[1],'auto-word-definition');btn(p,'Écouter le mot',()=>{if(!speak(w[0]+'. '+w[1],true))el(p,'p','Lecture audio non disponible sur cet ordinateur.');});langUI(p,()=>w[0]+' : '+w[1]);
  }
  const demos=[
   [/sélection|gras|italique|police|soulign|taille/i,'Sélectionner et mettre en forme',['La ratatouille','La ratatouille','La ratatouille'],['Clique au début du texte.','Garde le bouton gauche appuyé et glisse jusqu’à la fin.','Relâche. Clique ensuite sur la commande demandée.'],'selection'],
@@ -115,6 +115,7 @@ const autonomie=(()=>{
   el(row,'p','Ouvre Word dans une autre fenêtre. Garde les consignes ici. Sur Windows, utilise la touche Windows + flèche gauche ou droite pour placer les deux fenêtres côte à côte.');const first=link(row,'Mes premiers pas sur l’ordinateur','premiers-pas.html','aid-link');first.target='_blank';first.rel='noopener noreferrer';
   const id=document.body.dataset.expected||new URLSearchParams(location.search).get('id');
   const dictionary=document.getElementById('aidLanguageTools')?.querySelector('a');if(dictionary&&id)parcoursEleve.submissionLink(dictionary,id,'lexique.html');
+  if(id){const ribbon=link(gesture,'Comprendre le ruban et les commandes','environnement.html?module=ruban','aid-link');parcoursEleve.submissionLink(ribbon,id,'environnement.html?module=ruban');const files=link(host,'Enregistrer et retrouver un fichier (Bureau / OneDrive)','environnement.html?module=fichiers','aid-link');parcoursEleve.submissionLink(files,id,'environnement.html?module=fichiers');}
   const rescue=({pages:1,sommaire:2,illustrer:3,'table-illustrations':4})[id];
   if(rescue){const recovery=el(host,'details','','auto-prep');el(recovery,'summary','J’ai perdu le document de l’activité précédente');el(recovery,'p','Utilise cette copie de secours seulement si tu ne retrouves pas ton dossier. Ouvre le fichier, remplace le prénom et le n° de cours, enregistre-le, puis continue.');const filename='Secours_iles_etape_'+rescue+'.docx';const a=link(recovery,'Télécharger le document de secours',filename,'solid');a.download=filename.replace('.docx','_PRENOM_N°COURS.docx');}
   if(typeof modules!=='undefined'&&id&&modules.find(m=>m.id===id)?.group==='pro'){

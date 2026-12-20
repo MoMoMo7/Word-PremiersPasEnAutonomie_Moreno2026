@@ -43,3 +43,20 @@
 .test-correction p{margin:.35rem 0}
 .progress-teacher-table th,.progress-teacher-table td{min-width:8.5rem;vertical-align:top}
 @media(max-width:42rem){.progress-groups{grid-template-columns:1fr}.progress-group{padding:.85rem}.progress-total{width:100%}.test-actions{justify-content:flex-start}}
+
+/* The three distinct home spaces: preparation (blue), practice (green), aids (ochre). */
+.home-preparation{margin:1.15rem 0;padding:clamp(1rem,3vw,1.5rem);background:#f4f8fd;border:2px solid #9fb9d1;border-radius:1rem;scroll-margin-top:1rem}
+.prep-home-head{display:flex;align-items:start;justify-content:space-between;flex-wrap:wrap;gap:.4rem 1rem;margin-bottom:.9rem}
+.prep-home-head h2{margin:0;color:#1454a3;font-size:clamp(1.4rem,3vw,1.8rem)}.prep-home-head p{margin:.25rem 0 0}
+.prep-home-label,.prep-section-label{font-size:.76rem;letter-spacing:.045em;font-weight:750}.prep-home-label{background:#e4effc;color:#1454a3;padding:.35rem .6rem;border-radius:.35rem}
+.prep-home-status{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.35rem;color:#19354a}
+.prep-home-meter{display:block;width:100%;height:.8rem;accent-color:#1454a3;margin:.45rem 0 1rem;border:0}
+.prep-home-list{display:grid;gap:.48rem}.prep-module-row{display:flex;align-items:center;gap:.75rem;border:1px solid #a7bfd4;border-radius:.65rem;padding:.75rem;background:white;color:#19354a!important;text-decoration:none!important}
+.prep-module-row:hover{background:#e8f1fb}.prep-module-row:focus-visible{outline:3px solid #1454a3;outline-offset:2px}.prep-module-number{display:grid;place-items:center;flex:none;width:2rem;height:2rem;background:#e3eefb;color:#1454a3;font-weight:750;border-radius:50%}
+.prep-module-copy{display:grid;gap:.15rem;flex:1;min-width:0}.prep-module-copy strong{font-size:1.05rem}.prep-module-copy small{font-size:.9rem;color:#486477;line-height:1.3}.prep-module-status{font-size:.86rem;font-weight:700;color:#486477;text-align:right}.prep-module-number.done,.prep-module-status.done{color:#176b3a}.prep-module-number.done{background:#e2f2e8}
+.prep-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem;margin:.9rem 0}.prep-actions a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:2.9rem}.prep-main-action,.prep-test{background:#1454a3!important;color:#fff!important;border-color:#123e7a!important}.prep-continue{background:#176b3a!important;border-color:#176b3a!important;color:#fff!important}
+.prep-final-locked{font-size:.94rem;color:#486477}.prep-diagnostic{display:flex;align-items:center;justify-content:space-between;gap:.6rem 1rem;flex-wrap:wrap;border-top:1px solid #bbccdd;padding-top:.9rem;margin-top:.85rem}.prep-diagnostic p{margin:.2rem 0;color:#486477;font-size:.95rem}.prep-qualified{padding:.55rem .7rem;background:#e2f2e8;color:#17613a;border-radius:.4rem;font-weight:700}
+.home-parcours>summary{width:100%!important;background:#176b3a!important;border-color:#145c32!important;color:#fff!important;box-shadow:none!important}.home-parcours[open]>summary,.home-parcours>summary:hover{background:#145c32!important}.home-parcours .prep-section-label{display:block;color:#fff;font-size:.75rem;line-height:1.4}
+.home-tools{border-color:#d9c2a0!important}.home-tools>summary{background:#fff2dd!important;color:#89501b!important}.home-tools .home-door-icon{background:#975519!important;color:#fff!important}.home-tools .prep-section-label{display:block;color:#89501b}
+.teacher-prep-cell{background:#edf4fc;min-width:13rem!important}.teacher-prep-cell ul{padding-left:1.05rem;margin:.55rem 0;font-size:.9rem}.teacher-prep-cell p{margin:.3rem 0}
+@media(max-width:520px){.prep-module-row{flex-wrap:wrap;gap:.45rem}.prep-module-status{margin-left:2.5rem;text-align:left;width:100%}.prep-actions>*{width:100%}.prep-diagnostic>a{width:100%;text-align:center}}

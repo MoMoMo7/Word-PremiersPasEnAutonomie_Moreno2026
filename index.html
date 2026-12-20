@@ -8,7 +8,7 @@
 <script src="noms-fichiers-data.js" defer></script>
 <link rel="stylesheet" href="autonomie.css"><script src="autonomie.js" defer></script><script src="parcours-eleve.js" defer></script><script src="parcours-data.js" defer></script><script src="parcours.js" defer></script><script src="animation-word.js" defer></script>
 <script src="noms-fichiers.js" defer></script>
-<link rel="stylesheet" href="progression.css"><script src="progression.js" defer></script>
+<link rel="stylesheet" href="progression.css"><script src="home-preparation.js" defer></script><script src="progression.js" defer></script>
 <link rel="stylesheet" href="memo.css"><script src="memo-data.js" defer></script><script src="memo-links.js" defer></script>
 </head>
 <body data-view="home">
@@ -19,7 +19,7 @@
 <p class="eyebrow">BUREAUTIQUE · WORD</p>
 <h1>Créer des documents utiles</h1>
 <p>Une fiche, une recette, un horaire, une lettre. Tu écris et tu mets en forme dans Word. Ici, tu choisis ton activité et l’aide dont tu as besoin.</p>
-<div class="actions"><a class="solid nav-button" id="courseStart" href="atelier.html">Commencer</a></div>
+<div class="actions"><a class="solid nav-button" id="courseStart" href="#preparation">Commencer mes premiers pas</a></div>
 <p id="courseResume" class="course-resume"></p>
 </div>
 <div class="word-feature" id="wordFeature">
@@ -42,17 +42,24 @@
  <button id="toggleWordMotion" class="soft word-motion" type="button" hidden>Mettre l’animation en pause</button>
 </div>
 </section>
-<details class="catalogue-toggle" id="catalogueToggle"><summary><span class="word-catalogue-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><span>Mon parcours Word</span><span class="word-catalogue-indicator" aria-hidden="true"></span></summary>
+<section id="preparation" class="home-preparation" aria-labelledby="preparationTitle">
+<div class="prep-home-head"><div><h2 id="preparationTitle">Mes premiers pas dans Word</h2><p>Apprends à te repérer avant de faire les activités.</p></div><span class="prep-home-label">APPRENDRE</span></div>
+<div id="preparationProgress" aria-live="polite"><p>Chargement de ta préparation…</p><a href="environnement.html" class="solid">Découvrir Word</a></div>
+</section>
+<details class="catalogue-toggle home-parcours" id="catalogueToggle"><summary><span class="word-catalogue-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><span>Mon parcours Word <small class="prep-section-label">PRATIQUER</small></span><span class="word-catalogue-indicator" aria-hidden="true"></span></summary>
 <section class="course-nav" aria-label="Les étapes du parcours">
 <nav><a href="#accueil">Écrire et mettre en forme</a><a href="#pages">Organiser la page</a><a href="#dossiers">Structurer un dossier</a><a href="#pro">Créer un document professionnel</a></nav>
 </section>
 <div id="catalog"></div>
 </details>
 <details class="home-door home-tools" id="homeTools">
-<summary><span class="home-door-icon" aria-hidden="true">?</span><span>Mes outils pour apprendre</span></summary>
+<summary><span class="home-door-icon" aria-hidden="true">?</span><span>Mes outils d’aide <small class="prep-section-label">S’AIDER</small></span></summary>
 <div class="home-door-body">
 <div class="home-tool-grid">
-<a href="premiers-pas.html" class="home-tool"><strong>Mes premiers pas</strong><span>Ouvrir Word, écrire, sélectionner, enregistrer.</span></a>
+<a href="premiers-pas.html" class="home-tool"><strong>Ouvrir Word et créer un fichier</strong><span>Ouvrir Word, écrire, sélectionner, enregistrer.</span></a>
+<a href="environnement.html" class="home-tool"><strong>Revoir mes premiers pas</strong><span>Créer, enregistrer et ranger tes fichiers ; découvrir le ruban.</span></a>
+<a href="environnement.html?module=ranger" class="home-tool"><strong>Ranger mes fichiers</strong><span>Les dossiers, les formats et la synchronisation.</span></a>
+<a href="environnement.html?module=defi" class="home-tool"><strong>Mon défi pratique</strong><span>Créer, enregistrer et retrouver un document.</span></a>
 <a href="lexique.html" class="home-tool"><strong>Les mots de Word</strong><span>Comprendre, écouter, traduire.</span></a>
 <a href="memo.html" class="home-tool"><strong>Les infographies</strong><span>Revoir les gestes pas à pas.</span></a>
 <a href="remettre.html" class="home-tool"><strong>Remettre mon travail</strong><span>Outlook, OneDrive, PDF.</span></a>

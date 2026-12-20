@@ -3,7 +3,9 @@
  const group=new URLSearchParams(location.search).get('group'),host=document.getElementById('testPanel'),title=document.getElementById('testTitle'),intro=document.getElementById('testIntro');
  const add=(p,t,v='',c='')=>{const x=document.createElement(t);if(v)x.textContent=v;if(c)x.className=c;p.append(x);return x;};
  const button=(p,text,cls,fn)=>{const b=add(p,'button',text,cls);b.type='button';b.addEventListener('click',fn);return b;};
- const back=p=>{const a=add(p,'a','Revenir à ma progression','soft');a.href='/atelier-word';return a;};
+ const prep=group==='preparation-depart'||group==='preparation-final';
+ if(group==='preparation-depart')for(const id of ['testKind','testEyebrow']){const node=document.getElementById(id);if(node)node.textContent='TEST DE DÉPART';}
+ const back=p=>{const a=add(p,'a',prep?'Revenir à mes premiers pas':'Revenir à ma progression','soft');a.href=prep?'/atelier-word#preparation':'/atelier-word';return a;};
  let questions=[],answers=[],step=0,preview=false,sending=false;
  async function request(url,form){
   const r=await fetch(url,{credentials:'same-origin',cache:'no-store',...(form?{method:'POST',body:new URLSearchParams(form)}:{})});
@@ -17,7 +19,7 @@
    const data=await request('/api/test?group='+encodeURIComponent(group||''));
    questions=data.questions;answers=Array(questions.length).fill(null);step=0;preview=data.preview;
    title.textContent=data.group.title;
-   intro.textContent=preview?'Aperçu enseignant · Les résultats de ce test ne seront pas enregistrés.':'5 étapes, 5 points par étape. Seul ton meilleur score est conservé.';
+   intro.textContent=preview?'Aperçu enseignant · Les résultats de ce test ne seront pas enregistrés.':prep?'5 questions, 5 points chacune. Réussite à 20/25. Ce test ne change pas ton score du parcours Word.':'5 étapes, 5 points par étape. Seul ton meilleur score est conservé.';
    draw();
   }catch(e){host.replaceChildren();add(host,'h2','Test indisponible');add(host,'p',e.message);back(host);}
  }
@@ -58,9 +60,9 @@
  function show(result){
   host.replaceChildren();
   const banner=add(host,'div','','test-result'+(result.mastered?' mastery':''));
-  add(banner,'h2',result.mastered?'Groupe maîtrisé !':'Bravo pour ton travail !');
+  add(banner,'h2',result.mastered?(prep?(result.score>=20?'Test réussi !':'Meilleur score conservé !'):'Groupe maîtrisé !'):'Bravo pour ton travail !');
   add(banner,'strong',result.score+'/25','test-score');
-  add(banner,'p',result.preview?'Résultat d’aperçu, non enregistré.':'Ton meilleur score : '+result.best+'/25.'+(result.mastered?' Tu as atteint le seuil de maîtrise.':' Pour maîtriser ce groupe, vise au moins 20/25.'));
+  add(banner,'p',result.preview?'Résultat d’aperçu, non enregistré.':'Ton meilleur score : '+result.best+'/25.'+(result.mastered?' Tu as atteint le seuil de maîtrise.':(prep?' Pour réussir, vise au moins 20/25. Revois les modules puis réessaie.':' Pour maîtriser ce groupe, vise au moins 20/25.')));
   const solutions=add(host,'section','','test-solutions');add(solutions,'h2','Tes réponses et les corrections');
   for(const [i,d] of result.details.entries()){
    const item=add(solutions,'article','','test-correction');
@@ -72,7 +74,8 @@
   const practical={accueil:['Écris un titre, mets-le en gras, puis crée une liste de trois éléments.','Vérifie : un titre en gras et trois puces.'],pages:['Crée un document A4 en paysage et insère un tableau de trois colonnes et trois lignes.','Vérifie le tableau et la page dans l’aperçu.'],dossiers:['Crée deux pages, utilise deux titres avec le style Titre 1 et insère une table des matières.','Vérifie que les deux titres apparaissent dans le sommaire.'],pro:['Rédige une petite lettre avec le lieu, la date, un destinataire, un objet et une signature. Enregistre-la en Word puis en PDF.','Ouvre les deux fichiers et vérifie leur présentation.']};
   const task=practical[group];if(task){const box=add(host,'section','','auto-practice');add(box,'h2','À toi de faire dans Word');add(box,'p',task[0]);add(box,'p',task[1]);add(box,'p','Ce travail pratique ne change pas ton score. Montre ton document à ton enseignant : il pourra le valider séparément.');const a=add(box,'a','Comment remettre mon fichier ?','soft');a.href='remettre.html';a.target='_blank';a.rel='noopener noreferrer';}
   const actions=add(host,'div','','test-actions');
-  button(actions,'Refaire le test','solid',start);back(actions);
+  if(prep&&result.mastered){const proceed=add(actions,'a','Ouvrir le parcours Word','solid prep-continue');proceed.href='/atelier-word#catalogueToggle';button(actions,'Refaire le test','soft',start);}else{button(actions,'Refaire le test','solid',start);}
+  back(actions);
   banner.querySelector('h2').setAttribute('tabindex','-1');banner.querySelector('h2').focus();
  }
  function visual(label,key){

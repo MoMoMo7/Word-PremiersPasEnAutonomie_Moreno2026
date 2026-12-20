@@ -10,6 +10,7 @@
    if(!response.ok)throw Error('progress unavailable');
    const state=await response.json();
    if(typeof autonomie!=='undefined')autonomie.restore(state);
+   if(typeof homePreparation!=='undefined')homePreparation.render(state);
    host.replaceChildren();
    const top=add(host,'div','','progress-overview');
    const title=add(top,'div');if(!document.getElementById('homeProgress'))add(title,'h2','Ma progression');
@@ -46,6 +47,7 @@
     if(done.has(a.dataset.activity)&&!a.querySelector('.lesson-done'))add(a,'span','✓ Terminée','lesson-done');
    }
   }catch{
+   if(typeof homePreparation!=='undefined')homePreparation.error(load);
    host.replaceChildren();
    add(host,'h2','Ma progression');
    add(host,'p','Impossible de récupérer ta progression. Vérifie ta connexion.','muted');
